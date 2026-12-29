@@ -5,6 +5,10 @@ local modem = peripheral.find("modem", function(_, m) return m.isWireless() end)
   or peripheral.find("modem")
 assert(modem, "Attach a Wireless or Ender Modem!")
 rednet.open(peripheral.getName(modem))
+target.clear()
+target.setCursorPos(1, 1)
+target.write("Waiting for sputnik_telemetry...")
+
 
 local target = peripheral.find("monitor") or term
 if target.setTextScale then
